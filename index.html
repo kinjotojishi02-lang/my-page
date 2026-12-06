@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>金城昂汰 | Portfolio</title>
+<meta name="description" content="金城昂汰（京都産業大学 情報理工学部 2年）の自己紹介とポートフォリオ。AI開発、展示、ハッカソン、登壇、コミュニティ運営。">
+<meta name="theme-color" content="#07040f">
+<meta property="og:title" content="金城昂汰 | Portfolio">
+<meta property="og:description" content="京都産業大学 情報理工学部 2年。AI開発・展示・ハッカソン・登壇。">
+<meta property="og:image" content="assets/aquarium.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307040f'/%3E%3Cpath d='M9 8v16M9 16l9-8M9 16l9 8' stroke='%23a78bfa' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07040f;
+  --bg-2:#0d0719;
+  --surface:#130b24;
+  --surface-2:#1b1032;
+  --line:rgba(167,139,250,.18);
+  --line-strong:rgba(167,139,250,.45);
+  --text:#ece8f7;
+  --muted:#a79fbf;
+  --violet:#7c3aed;
+  --violet-2:#a78bfa;
+  --violet-3:#c4b5fd;
+  --cyan:#22d3ee;
+  --glow:0 0 0 1px var(--line), 0 12px 40px -12px rgba(124,58,237,.45);
+  --font-head:'Instrument Serif','Noto Serif JP','Hiragino Mincho ProN',serif;
+  --font-body:'Noto Sans JP',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+  --radius:14px;
+  --max:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:var(--font-body);font-size:16px;line-height:1.75;
+  min-height:100dvh;overflow-x:hidden;
+}
+body::before{ /* glow */
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(60% 50% at 80% -5%,rgba(124,58,237,.32),transparent 70%),
+    radial-gradient(45% 40% at 5% 35%,rgba(91,33,182,.22),transparent 70%),
+    var(--bg);
+}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.7}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--violet);color:#fff;padding:8px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+.wrap{width:min(100% - 40px,var(--max));margin-inline:auto}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,4,15,.72);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-family:var(--font-mono);font-weight:700;letter-spacing:.04em;color:var(--violet-3)}
+.brand span{color:var(--cyan)}
+.nav ul{display:flex;gap:4px;list-style:none}
+.nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:8px;font-family:var(--font-mono);font-size:13px;color:var(--muted);transition:color .2s,background .2s}
+.nav ul a:hover{color:var(--text);background:rgba(124,58,237,.18)}
+
+/* hero */
+.hero{padding:clamp(64px,12vw,140px) 0 clamp(56px,8vw,96px)}
+.eyebrow{font-family:var(--font-mono);font-size:13px;color:var(--cyan);letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:28px;height:1px;background:var(--cyan)}
+h1{font-family:var(--font-head);font-weight:400;font-size:clamp(64px,17vw,200px);line-height:.88;letter-spacing:-.02em;margin:18px 0 14px}
+h1 .grad{background:linear-gradient(100deg,#fff 10%,var(--violet-3) 45%,var(--violet) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.roman{font-family:'Noto Serif JP',serif;color:var(--violet-3);font-size:clamp(18px,2.6vw,26px);letter-spacing:.3em;font-weight:500}
+.affil{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--line-strong);border-radius:999px;background:rgba(124,58,237,.1);font-size:14px;color:var(--violet-3)}
+.lead{max-width:620px;margin-top:28px;color:var(--muted);font-size:17px}
+.cta{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:10px;font-weight:500;border:1px solid var(--line-strong);transition:transform .2s,background .2s,box-shadow .2s;cursor:pointer}
+.btn.primary{background:linear-gradient(135deg,var(--violet),#5b21b6);border-color:transparent;color:#fff;box-shadow:0 10px 30px -10px rgba(124,58,237,.8)}
+.btn:hover{transform:translateY(-2px);background-color:rgba(124,58,237,.2)}
+.btn.primary:hover{box-shadow:0 14px 36px -8px rgba(124,58,237,1)}
+
+/* sections */
+section{padding:clamp(56px,8vw,104px) 0;scroll-margin-top:60px}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:40px}
+.sec-head .no{font-family:var(--font-mono);color:var(--cyan);font-size:14px}
+h2{font-family:var(--font-head);font-weight:400;font-size:clamp(34px,5.4vw,56px);letter-spacing:-.01em;line-height:1.2}
+.sec-head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line-strong),transparent)}
+
+/* highlight */
+.award{position:relative;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;padding:28px;border-radius:var(--radius);background:linear-gradient(135deg,rgba(124,58,237,.28),rgba(19,11,36,.85));box-shadow:var(--glow);overflow:hidden}
+.award::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(196,181,253,.14) 50%,transparent 60%);transform:translateX(-100%);animation:sheen 5s ease-in-out infinite}
+@keyframes sheen{60%,100%{transform:translateX(100%)}}
+.award .mark{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;background:rgba(7,4,15,.6);border:1px solid var(--line-strong);color:var(--violet-3)}
+.award h3{font-family:var(--font-head);font-size:clamp(20px,3vw,28px);line-height:1.3}
+.award p{color:var(--muted);margin-top:4px;font-size:15px}
+.award a.more{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;color:var(--cyan);font-family:var(--font-mono);font-size:13px}
+
+/* works */
+.works{display:grid;gap:28px}
+.work{display:grid;grid-template-columns:1.25fr 1fr;gap:0;border-radius:var(--radius);background:var(--surface);overflow:hidden;box-shadow:var(--glow);transition:transform .3s,box-shadow .3s}
+.work:nth-child(even){grid-template-columns:1fr 1.25fr}
+.work:nth-child(even) .shot{order:2}
+.work:hover{transform:translateY(-4px);box-shadow:0 0 0 1px var(--line-strong),0 24px 60px -16px rgba(124,58,237,.6)}
+.shot{position:relative;min-height:280px;background:#000;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.work:hover .shot img{transform:scale(1.04)}
+.info{padding:clamp(24px,3.5vw,40px);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.tag{font-family:var(--font-mono);font-size:12px;color:var(--cyan);letter-spacing:.1em;text-transform:uppercase}
+.info h3{font-family:var(--font-head);font-size:clamp(22px,3vw,30px);line-height:1.25}
+.info p{color:var(--muted);font-size:15px}
+.link{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--violet-3);font-family:var(--font-mono);font-size:13px;width:fit-content}
+.link:hover{color:#fff}
+.link svg{transition:transform .2s}
+.link:hover svg{transform:translate(3px,-3px)}
+
+/* LT */
+.lt{margin-top:28px;padding:clamp(24px,3.5vw,40px);border-radius:var(--radius);background:var(--surface);box-shadow:var(--glow)}
+.lt-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:flex-end;margin-bottom:24px}
+.lt-head h3{font-family:var(--font-head);font-size:clamp(22px,3vw,30px);line-height:1.25;margin-top:6px}
+.lt-head p{color:var(--muted);font-size:15px;max-width:560px;margin-top:8px}
+.slides{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.slides figure{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000}
+.slides img{aspect-ratio:4/3;object-fit:contain;width:100%;height:auto;background:#000}
+.slides img.diagram{filter:invert(.9) hue-rotate(180deg) brightness(.95)}
+.slides figcaption{padding:12px 14px;font-size:13px;color:var(--muted);line-height:1.5;background:var(--surface-2)}
+.slides figcaption b{display:block;color:var(--violet-3);font-family:var(--font-mono);font-weight:500;font-size:12px;margin-bottom:2px}
+.lt-points{margin-top:20px;display:grid;gap:8px;list-style:none;color:var(--muted);font-size:15px}
+.lt-points li{padding-left:20px;position:relative}
+.lt-points li::before{content:"›";position:absolute;left:4px;color:var(--cyan);font-family:var(--font-mono)}
+
+/* tagline */
+.tagline{margin-top:30px;font-family:var(--font-head);font-style:italic;font-size:clamp(24px,3.6vw,38px);line-height:1.2;color:var(--text);max-width:820px}
+.tagline em{font-style:italic;background:linear-gradient(100deg,var(--violet-3),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tagline-ja{margin-top:10px;color:var(--muted);font-size:15px}
+
+/* skills */
+.str{display:grid;gap:12px;counter-reset:s}
+.str-row{display:grid;grid-template-columns:56px 1.1fr 1fr;gap:20px;align-items:start;padding:22px 24px;border-radius:var(--radius);background:rgba(19,11,36,.88);border:1px solid var(--line);transition:border-color .25s,background .25s}
+.str-row:hover{border-color:var(--line-strong);background:rgba(27,16,50,.92)}
+.str-row .n{font-family:var(--font-mono);font-size:13px;color:var(--cyan);padding-top:6px}
+.str-row .k{display:inline-block;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;padding:2px 9px;border-radius:999px;border:1px solid var(--line-strong);color:var(--violet-3);margin-bottom:8px}
+.str-row .k.ai{background:linear-gradient(135deg,var(--violet),#5b21b6);border-color:transparent;color:#fff}
+.str-row h3{font-family:var(--font-head);font-size:clamp(19px,2.4vw,23px);line-height:1.4;font-weight:700}
+.str-row p{color:var(--muted);font-size:15px;margin-top:6px}
+.ev{border-left:2px solid var(--line-strong);padding-left:16px;font-size:14px;color:var(--muted)}
+.ev b{display:block;font-family:var(--font-mono);font-weight:500;font-size:11px;letter-spacing:.1em;color:var(--violet-2);margin-bottom:4px}
+.ev a{color:var(--violet-3);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:3px}
+.ev a:hover{color:#fff}
+.sub-h{font-family:var(--font-mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin:48px 0 16px}
+.tech{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tech div{padding:18px 20px;border-radius:var(--radius);background:rgba(19,11,36,.88);border:1px solid var(--line)}
+.tech h4{font-family:var(--font-mono);font-weight:500;font-size:12px;color:var(--violet-2);letter-spacing:.1em;margin-bottom:10px}
+.tech ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.tech li{font-size:13px;padding:4px 12px;border-radius:999px;border:1px solid var(--line-strong);color:var(--text)}
+.tech li small{color:var(--muted);font-size:11px;margin-left:4px}
+.interest{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:860px){
+  .str-row{grid-template-columns:1fr;gap:10px}
+  .str-row .n{padding-top:0}
+}
+
+/* activities */
+.acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.act{display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:border-color .25s,transform .25s,background .25s}
+a.act:hover{border-color:var(--line-strong);transform:translateY(-3px);background:var(--surface-2)}
+.act .role{align-self:flex-start;font-family:var(--font-mono);font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line-strong);color:var(--violet-3)}
+.act .role.win{background:linear-gradient(135deg,var(--violet),#5b21b6);color:#fff;border-color:transparent}
+.act h3{font-family:var(--font-head);font-size:18px;line-height:1.4}
+.act .go{margin-top:auto;padding-top:6px;color:var(--muted);font-family:var(--font-mono);font-size:12px}
+
+/* sns */
+.sns{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.sns a{display:flex;align-items:center;gap:16px;min-height:76px;padding:18px 22px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);transition:border-color .25s,transform .25s,background .25s}
+.sns a:hover{border-color:var(--line-strong);transform:translateY(-3px);background:var(--surface-2)}
+.sns svg{flex:none;color:var(--violet-3)}
+.sns small{display:block;color:var(--muted);font-family:var(--font-mono);font-size:12px;overflow-wrap:anywhere}
+.sns strong{font-family:var(--font-head);font-weight:600}
+
+footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-family:var(--font-mono);font-size:12px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:860px){
+  .nav ul a{padding:0 8px;font-size:12px}
+  .work,.work:nth-child(even){grid-template-columns:1fr}
+  .work:nth-child(even) .shot{order:0}
+  .shot{min-height:220px;aspect-ratio:16/10}
+  .slides{grid-template-columns:1fr}
+  .award{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .nav ul li:nth-child(n+4){display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<a class="skip" href="#main">メインコンテンツへ</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="トップへ">KINJO<span>_</span>KOTA</a>
+    <nav aria-label="メインメニュー">
+      <ul>
+        <li><a href="#works">Works</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#activities">Activities</a></li>
+        <li><a href="#sns">SNS</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero" id="top">
+    <div class="wrap">
+      <p class="eyebrow">Portfolio</p>
+      <h1><span class="grad">KINJO<br>KOTA</span></h1>
+      <p class="roman" lang="ja">金城 昂汰</p>
+      <div class="affil">
+        <span class="chip">京都産業大学 情報理工学部</span>
+        <span class="chip">2年</span>
+      </div>
+      <p class="tagline">Beyond using AI &mdash; <em>designing how it thinks.</em></p>
+      <p class="tagline-ja">AIを使うだけで終わらせず、その考え方まで設計する。</p>
+      <div class="cta">
+        <a class="btn primary" href="#works">作品を見る</a>
+        <a class="btn" href="#sns">SNSへ</a>
+      </div>
+    </div>
+  </div>
+
+  <section aria-labelledby="h-award" style="padding-top:0;padding-bottom:0">
+    <div class="wrap rv">
+      <div class="award">
+        <div class="mark" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
+        </div>
+        <div>
+          <p class="tag">Award</p>
+          <h3 id="h-award">サギタリウス賞 受賞</h3>
+          <p>関西PLATEAU学生アイデアソン in 京都</p>
+          <a class="more" href="https://www.craftstadium.com/hackathon/kyoto-plateau-idea-2026" target="_blank" rel="noopener noreferrer">イベントページを見る ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="works" aria-labelledby="h-works">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="no">01</span><h2 id="h-works">Works</h2></div>
+
+      <div class="works">
+        <article class="work rv">
+          <div class="shot">
+            <img src="assets/aquarium.jpg" width="1600" height="1200" loading="lazy" alt="大型モニターに映った夜景の壁紙の上を、クラゲと魚の3Dモデルが泳いでいるデスクトップ水槽">
+          </div>
+          <div class="info">
+            <p class="tag">Personal / AI Development</p>
+            <h3>デスクトップ水槽</h3>
+            <p>デスクトップの上を、クラゲや魚が泳ぎ回る水槽。個人で取り組んだAI開発です。</p>
+            <a class="link" href="https://x.com/Gakujutu277224/status/2128351707327549863" target="_blank" rel="noopener noreferrer">投稿を見る
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="work rv">
+          <div class="shot">
+            <img src="assets/record.jpg" width="1600" height="871" loading="lazy" alt="ブラウザ上でレコードジャケット『LOW SUN / HARBOR LIGHT』が3Dで棚に並ぶレコードシミュレーション">
+          </div>
+          <div class="info">
+            <p class="tag">University Exhibition</p>
+            <h3>レコードシミュレーション</h3>
+            <p>大学の展示で発表した作品。レコードを棚から取り出す感覚を、ブラウザ上で再現しています。</p>
+            <a class="link" href="https://x.com/Gakujutu277224/status/2124090011260014800" target="_blank" rel="noopener noreferrer">投稿を見る
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <article class="lt rv" aria-labelledby="h-lt">
+        <div class="lt-head">
+          <div>
+            <p class="tag">Lightning Talk / KC3</p>
+            <h3 id="h-lt">AI人格を作ってみた</h3>
+            <p>弾丸LTの発表。人格プロンプトでAIの出力がどう変わるかを、比較と仕組みの解説で見せました。</p>
+          </div>
+          <div>
+            <a class="link" href="https://nxtend.connpass.com/event/397073/" target="_blank" rel="noopener noreferrer">イベントページ ↗</a><br>
+            <a class="link" href="https://x.com/Gakujutu277224/status/2102567113944871293" target="_blank" rel="noopener noreferrer">投稿を見る ↗</a>
+          </div>
+        </div>
+        <div class="slides">
+          <figure>
+            <img src="assets/lt-before.jpg" width="1400" height="910" loading="lazy" alt="人格プロンプトなしで『りんごって何？』と聞いたときの、一般的で事典のようなAIの回答">
+            <figcaption><b>BEFORE</b>人格プロンプトなし。無難で事典的な答え。</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/lt-after.jpg" width="1400" height="948" loading="lazy" alt="人格プロンプトありで同じ質問をしたときの、キャラクターらしい口調と視点を持ったAIの回答">
+            <figcaption><b>AFTER</b>人格プロンプトあり。切り口と口調が変わる。</figcaption>
+          </figure>
+          <figure>
+            <img class="diagram" src="assets/lt-diagram.jpg" width="1400" height="1029" loading="lazy" alt="すべての単語候補の中で、人格ありの出力範囲が人格なしの出力範囲より狭く偏って重なっていることを示す図">
+            <figcaption><b>仕組み</b>モデルは変えず、出力が選ばれる範囲の形だけが変わる。</figcaption>
+          </figure>
+        </div>
+        <ul class="lt-points">
+          <li>人格は「判断軸・価値観・口調」の3層で設計し、欠陥も入れる。</li>
+          <li>AIがやっているのは予測変換。人格の設定で、予測の傾向が変わる。</li>
+          <li>人格作りは、AIの予測方向をデザインすること。</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills" aria-labelledby="h-skills">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="no">02</span><h2 id="h-skills">Skills</h2></div>
+
+      <div class="str">
+        <div class="str-row rv">
+          <span class="n">01</span>
+          <div><span class="k ai">BEYOND AI</span><h3>裏側まで考える</h3><p>ただ使うだけで終わらせない。なぜ動くのか、どんな技術か、社会や業界がどう変わるかまで考える。</p></div>
+          <div class="ev"><b>EVIDENCE</b><a href="#h-lt">LT「AI人格を作ってみた」</a>で、人格の違いを、LLMが次の単語を予測する仕組みから説明した。</div>
+        </div>
+        <div class="str-row rv">
+          <span class="n">02</span>
+          <div><span class="k ai">BEYOND AI</span><h3>ナレッジで出力を変える</h3><p>AIは平均的な答えを出す。知識・経験・考え方を与えて、出力を自分の望む方向に近づける。</p></div>
+          <div class="ev"><b>EVIDENCE</b>人格ファイルのあり／なしで、同じ質問への答えがどう変わるかを検証し、<a href="#h-lt">LTで発表</a>。</div>
+        </div>
+        <div class="str-row rv">
+          <span class="n">03</span>
+          <div><span class="k ai">BEYOND AI</span><h3>鵜呑みにしない</h3><p>出力は1つの意見として受け取る。どこをAIに任せるかを決め、選ぶ・確かめる・責任を持つのは自分。</p></div>
+          <div class="ev"><b>EVIDENCE</b>Kyoto PLATEAU Hack では、データ集めにAIを使い、評価点の計算はAIに任せず固定の式にした（AIだと結果がぶれるため）。</div>
+        </div>
+        <div class="str-row rv">
+          <span class="n">04</span>
+          <div><span class="k ai">BEYOND AI</span><h3>AIエージェントを設計する</h3><p>使う側にとどまらず、役割を分けた複数のAIを組んで、作る側に回る。</p></div>
+          <div class="ev"><b>EVIDENCE</b><a href="#works">レコードシミュレーション</a>を、役割の違うサブエージェント4体の体制で開発。キャラクター同士が雑談するエージェントも制作。</div>
+        </div>
+        <div class="str-row rv">
+          <span class="n">05</span>
+          <div><span class="k">DESIGN</span><h3>技術を体験に翻訳する</h3><p>抽象的な技術を、見える・触れる形に落とし込んで伝える。</p></div>
+          <div class="ev"><b>EVIDENCE</b><a href="#works">デスクトップ水槽</a>、レコードを手に取る感覚をブラウザで再現した<a href="#works">レコードシミュレーション</a>。</div>
+        </div>
+        <div class="str-row rv">
+          <span class="n">06</span>
+          <div><span class="k">DESIGN</span><h3>構造化と設計</h3><p>具体と抽象を行き来して、作る前に枠組みを決める。</p></div>
+          <div class="ev"><b>EVIDENCE</b>Kyoto PLATEAU Hack で、評価軸を約30個用意し、ユーザーが目的に合わせて5つ選ぶ仕組みを先に設計した。</div>
+        </div>
+        <div class="str-row rv">
+          <span class="n">07</span>
+          <div><span class="k">DESIGN</span><h3>ユーザー視点の体験設計</h3><p>「使った人が何を得られるか」から考える。</p></div>
+          <div class="ev"><b>EVIDENCE</b>ペルソナを「ラーメン屋を出店したい人」に絞り、選んだ場所のおすすめ度を出すツールを制作。</div>
+        </div>
+      </div>
+
+      <h3 class="sub-h rv">Tech Stack</h3>
+      <div class="tech rv">
+        <div><h4>AI</h4><ul><li>Claude Code</li><li>サブエージェント / Agent teams</li><li>人格・プロンプト設計</li></ul></div>
+        <div><h4>WEB / 3D</h4><ul><li>HTML / CSS / JavaScript</li><li>Three.js</li></ul></div>
+        <div><h4>LANGUAGE</h4><ul><li>Python<small>NLP・データ分析</small></li><li>Java</li></ul></div>
+        <div><h4>TOOLS</h4><ul><li>Git / GitHub</li><li>Obsidian</li></ul></div>
+      </div>
+
+      <h3 class="sub-h rv">Interests</h3>
+      <div class="interest rv">
+        <span class="chip">AIエージェント</span>
+        <span class="chip">対話システム</span>
+        <span class="chip">人とAIのインタラクション設計</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="activities" aria-labelledby="h-act">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="no">03</span><h2 id="h-act">Activities</h2></div>
+      <div class="acts">
+        <a class="act rv" href="https://www.craftstadium.com/hackathon/kyoto-plateau-idea-2026" target="_blank" rel="noopener noreferrer">
+          <span class="role win">参加 / 受賞</span>
+          <h3>関西PLATEAU学生アイデアソン in 京都</h3>
+          <p>サギタリウス賞を受賞。</p>
+          <span class="go">VIEW ↗</span>
+        </a>
+        <a class="act rv" href="https://x.com/Gakujutu277224/status/2109202537329086879" target="_blank" rel="noopener noreferrer">
+          <span class="role">参加</span>
+          <h3>Kyoto PLATEAU Hack</h3>
+          <p>ハッカソンに出場。</p>
+          <span class="go">VIEW ↗</span>
+        </a>
+        <a class="act rv" href="https://www.craftstadium.com/hackathon/disrupt-ai-hackathon" target="_blank" rel="noopener noreferrer">
+          <span class="role">運営</span>
+          <h3>DISRUPT AI Hackathon</h3>
+          <p>イベントの運営を担当。</p>
+          <span class="go">VIEW ↗</span>
+        </a>
+        <a class="act rv" href="https://finding-ai.net/" target="_blank" rel="noopener noreferrer">
+          <span class="role">参加 / 運営</span>
+          <h3>Finding AI</h3>
+          <p>毎週の最新情報勉強会に参加し、運営にも携わる。</p>
+          <span class="go">VIEW ↗</span>
+        </a>
+        <a class="act rv" href="https://nxtend.connpass.com/event/397073/" target="_blank" rel="noopener noreferrer">
+          <span class="role">登壇</span>
+          <h3>KC3 弾丸LT</h3>
+          <p>「AI人格を作ってみた」を発表。</p>
+          <span class="go">VIEW ↗</span>
+        </a>
+        <a class="act rv" href="https://note.com/quirky_bonobo841/n/nb1be0dc55d3e" target="_blank" rel="noopener noreferrer">
+          <span class="role">参加</span>
+          <h3>Laravel Live Japan</h3>
+          <p>カンファレンスに参加。</p>
+          <span class="go">VIEW ↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sns" aria-labelledby="h-sns">
+    <div class="wrap">
+      <div class="sec-head rv"><span class="no">04</span><h2 id="h-sns">SNS &amp; Contact</h2></div>
+      <div class="sns rv">
+        <a href="https://x.com/Gakujutu277224" target="_blank" rel="noopener noreferrer">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          <span><strong>X</strong><small>@Gakujutu277224</small></span>
+        </a>
+        <a href="https://www.instagram.com/tiqqed7_tojishi" target="_blank" rel="noopener noreferrer">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          <span><strong>Instagram</strong><small>@tiqqed7_tojishi</small></span>
+        </a>
+        <a href="https://github.com/kinjotojishi02-lang" target="_blank" rel="noopener noreferrer">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.38-3.88-1.38-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.82 1.19 3.08 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+          <span><strong>GitHub</strong><small>kinjotojishi02-lang</small></span>
+        </a>
+        <a href="mailto:kinjo.tojishi02@gmail.com">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+          <span><strong>Mail</strong><small>kinjo.tojishi02@gmail.com</small></span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Kinjo Kota</span>
+    <span>Kyoto Sangyo University / Faculty of Information Science and Engineering</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(e){io.observe(e)});
+})();
+
+/* 背景：うねるワイヤーフレームの波面 */
+(function(){
+  var cv=document.getElementById('bg');
+  var ctx=cv.getContext&&cv.getContext('2d');
+  if(!ctx)return;
+  var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var DPR=Math.min(window.devicePixelRatio||1,2);
+  var W=0,H=0,COLS=64,ROWS=44,smx=0,mx=0,running=true;
+  function fit(){
+    W=innerWidth;H=innerHeight;
+    var small=W<760;
+    COLS=small?36:64;ROWS=small?28:44;
+    cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
+  }
+  addEventListener('pointermove',function(e){mx=e.clientX/W-.5});
+  function hgt(i,j,t){
+    var x=i/COLS,z=j/ROWS;
+    return (Math.sin(x*9+t*.5+z*3)*.5+Math.sin(x*4.5-t*.35+z*6)*.7+Math.cos(z*7+t*.3)*.4)*(.35+.65*z);
+  }
+  function draw(t){
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    ctx.globalCompositeOperation='source-over';
+    ctx.clearRect(0,0,W,H);
+    var cx=W*.5,hor=H*.42;
+    smx+=(mx-smx)*.05;
+    function proj(i,j){
+      var z=j/ROWS,sc=.12+z*z*1.25;
+      return [(i/COLS-.5)*W*2.2*sc+cx+smx*90*z,
+              hor+(H-hor)*(z*z*1.05)-hgt(i,j,t)*H*.09*(.4+z*1.1)];
+    }
+    var i,j,p;
+    ctx.lineWidth=1;
+    for(j=0;j<=ROWS;j++){
+      var z=j/ROWS;ctx.beginPath();
+      for(i=0;i<=COLS;i++){p=proj(i,j);if(i===0)ctx.moveTo(p[0],p[1]);else ctx.lineTo(p[0],p[1]);}
+      ctx.strokeStyle='rgba(167,139,250,'+(.08+z*.55)+')';ctx.stroke();
+    }
+    ctx.strokeStyle='rgba(124,58,237,.38)';
+    for(i=0;i<=COLS;i+=2){
+      ctx.beginPath();
+      for(j=0;j<=ROWS;j++){p=proj(i,j);if(j===0)ctx.moveTo(p[0],p[1]);else ctx.lineTo(p[0],p[1]);}
+      ctx.stroke();
+    }
+    /* 地平線の上を透明に抜いて、奥に向かって消えるようにする */
+    var g=ctx.createLinearGradient(0,hor-70,0,hor+90);
+    g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.globalCompositeOperation='destination-out';
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,hor+90);
+  }
+  fit();
+  addEventListener('resize',function(){fit();if(RM)draw(2);});
+  if(RM){draw(2);return;}
+  document.addEventListener('visibilitychange',function(){
+    running=!document.hidden;if(running)requestAnimationFrame(tick);
+  });
+  function tick(ms){if(!running)return;draw(ms/1000);requestAnimationFrame(tick);}
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
